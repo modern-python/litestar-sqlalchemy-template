@@ -26,6 +26,10 @@ Dockerized Litestar, SQLAlchemy 2 and PostgreSQL app template with DI.
 
 Authentication is intentionally omitted: pick the scheme that fits your project and add it as a Litestar guard or middleware.
 
+<p align="center">
+  <img src="docs/assets/litestar-sqlalchemy-template-sticker.png" alt="litestar-sqlalchemy-template sticker" width="240">
+</p>
+
 ## After `git clone` run
 ```bash
 just --list
