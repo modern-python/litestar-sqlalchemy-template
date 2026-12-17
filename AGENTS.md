@@ -14,7 +14,7 @@ Almost everything runs through Docker Compose: the app and Postgres come up toge
 - `just migration -m "message"` autogenerates an Alembic revision **against an already-upgraded DB**. The recipe enforces this, so don't run autogen by hand.
 - `just lint` runs `eof-fixer`, `ruff format`, `ruff check --fix`, then `ty check`.
 
-Python is 3.14, dependencies managed by `uv`. The API is exposed on `:8000`.
+Python is 3.15, dependencies managed by `uv`. The API is exposed on `:8000`.
 
 ## Architecture
 
