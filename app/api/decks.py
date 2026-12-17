@@ -3,7 +3,7 @@ from typing import Annotated
 
 import litestar
 from litestar.di import NamedDependency
-from litestar.params import QueryParameter
+from litestar.params import JSONBody, QueryParameter
 
 from app import schemas
 from app.api import PathId
@@ -31,7 +31,7 @@ async def get_deck(deck_id: PathId, get_deck_use_case: NamedDependency[GetDeckUs
 @litestar.put("/decks/{deck_id:int}/")
 async def update_deck(
     deck_id: PathId,
-    data: schemas.DeckUpdate,
+    data: JSONBody[schemas.DeckUpdate],
     update_deck_use_case: NamedDependency[UpdateDeckUseCase],
 ) -> schemas.Deck:
     return schemas.Deck.model_validate(await update_deck_use_case(deck_id=deck_id, data=data))
@@ -39,7 +39,7 @@ async def update_deck(
 
 @litestar.post("/decks/")
 async def create_deck(
-    data: schemas.DeckCreate, create_deck_use_case: NamedDependency[CreateDeckUseCase]
+    data: JSONBody[schemas.DeckCreate], create_deck_use_case: NamedDependency[CreateDeckUseCase]
 ) -> schemas.Deck:
     return schemas.Deck.model_validate(await create_deck_use_case(data=data))
 
