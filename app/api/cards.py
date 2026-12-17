@@ -4,7 +4,7 @@ from typing import Annotated
 import litestar
 from litestar.di import NamedDependency
 from litestar.exceptions import ValidationException
-from litestar.params import QueryParameter
+from litestar.params import JSONBody, QueryParameter
 
 from app import schemas
 from app.api import PathId
@@ -36,7 +36,7 @@ async def get_card(card_id: PathId, get_card_use_case: NamedDependency[GetCardUs
 @litestar.post("/decks/{deck_id:int}/cards/")
 async def create_cards(
     deck_id: PathId,
-    data: list[schemas.CardCreate],
+    data: JSONBody[list[schemas.CardCreate]],
     create_cards_use_case: NamedDependency[CreateCardsUseCase],
 ) -> schemas.Cards:
     if len(data) > schemas.MAX_CARDS_PER_REQUEST:
@@ -47,7 +47,7 @@ async def create_cards(
 @litestar.put("/decks/{deck_id:int}/cards/")
 async def update_cards(
     deck_id: PathId,
-    data: list[schemas.CardUpdate],
+    data: JSONBody[list[schemas.CardUpdate]],
     update_cards_use_case: NamedDependency[UpdateCardsUseCase],
 ) -> schemas.Cards:
     if len(data) > schemas.MAX_CARDS_PER_REQUEST:
